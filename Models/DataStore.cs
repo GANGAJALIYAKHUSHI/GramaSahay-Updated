@@ -8,6 +8,7 @@ namespace Gramsahay.Models
 {
     public class CitizenUser
     {
+        
         public int Id { get; set; }
         public string Initials { get; set; }
         public string FullName { get; set; }
@@ -30,6 +31,7 @@ namespace Gramsahay.Models
 
     public class Scheme
     {
+        public string ApplyUrl { get; set; }
         public int Id { get; set; }
         public string Name { get; set; }
         public string Ministry { get; set; }
