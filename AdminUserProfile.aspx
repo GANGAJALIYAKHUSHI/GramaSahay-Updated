@@ -1,3 +1,4 @@
+
 <%@ Page Title="Citizen Profile" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="AdminUserProfile.aspx.cs" Inherits="Gramsahay.AdminUserProfile" ResponseEncoding="utf-8" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -118,34 +119,19 @@
             text-transform: capitalize;
         }
 
-        .status-active { background: #e6f9f0; color: #059669; }
-        .status-pending { background: #fef3c7; color: #d97706; }
-        .status-inactive, .status-suspended { background: #fee2e2; color: #dc2626; }
-
-        .header-action-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .status-active {
+            background: #e6f9f0;
+            color: #059669;
         }
 
-        .btn-print {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.15s;
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
         }
 
-        .btn-print:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
+        .status-inactive, .status-suspended {
+            background: #fee2e2;
+            color: #dc2626;
         }
 
         /* KPI ROW */
@@ -177,10 +163,25 @@
             flex-shrink: 0;
         }
 
-        .kpi-green { background: #e6f9f0; color: #10b981; }
-        .kpi-blue { background: #eff6ff; color: #3b82f6; }
-        .kpi-amber { background: #fef3c7; color: #f59e0b; }
-        .kpi-purple { background: #f3e8ff; color: #a855f7; }
+        .kpi-green {
+            background: #e6f9f0;
+            color: #10b981;
+        }
+
+        .kpi-blue {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .kpi-amber {
+            background: #fef3c7;
+            color: #f59e0b;
+        }
+
+        .kpi-purple {
+            background: #f3e8ff;
+            color: #a855f7;
+        }
 
         .kpi-val {
             font-size: 19px;
@@ -403,155 +404,240 @@
         }
 
         @media (max-width: 900px) {
-            .profile-layout-grid { grid-template-columns: 1fr; }
-            .kpi-metric-row { grid-template-columns: repeat(2, 1fr); }
-            .citizen-header-card { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .profile-layout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-metric-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .citizen-header-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
         }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="profile-container">
+
         <!-- Breadcrumb & Back Navigation -->
         <div class="back-nav-bar">
             <a href="AdminUsers.aspx" class="btn-back-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
                 <span>Back to All Users</span>
             </a>
+
             <div class="breadcrumb-text">
-                Users &nbsp;/&nbsp; <span><asp:Literal ID="litBreadcrumbName" runat="server">Citizen Profile</asp:Literal></span>
+                Users &nbsp;/&nbsp;
+                <span>
+                    <asp:Literal ID="litBreadcrumbName" runat="server">Citizen Profile</asp:Literal>
+                </span>
             </div>
         </div>
 
-        <!-- Citizen Header Card -->
+        <!-- Citizen Header Card (Print button removed) -->
         <div class="citizen-header-card">
             <div class="citizen-intro-flex">
                 <div class="citizen-avatar-box">
                     <asp:Literal ID="litAvatarHtml" runat="server"></asp:Literal>
                 </div>
+
                 <div class="citizen-meta-details">
                     <h1>
                         <asp:Literal ID="litFullName" runat="server">Sunita Devi</asp:Literal>
                         <asp:Literal ID="litStatusBadge" runat="server"></asp:Literal>
                     </h1>
+
                     <div class="citizen-meta-sub">
-                        <span><strong>ID:</strong> <asp:Literal ID="litCitizenCode" runat="server">GS-CIT-2024-002</asp:Literal></span>
+                        <span>
+                            <strong>ID:</strong>
+                            <asp:Literal ID="litCitizenCode" runat="server">GS-CIT-2024-002</asp:Literal>
+                        </span>
+
                         <span class="bullet">&bull;</span>
-                        <span><asp:Literal ID="litOccupation" runat="server">Artisan</asp:Literal></span>
+
+                        <span>
+                            <asp:Literal ID="litOccupation" runat="server">Artisan</asp:Literal>
+                        </span>
+
                         <span class="bullet">&bull;</span>
-                        <span><asp:Literal ID="litLocation" runat="server">Patna, Bihar</asp:Literal></span>
+
+                        <span>
+                            <asp:Literal ID="litLocation" runat="server">Patna, Bihar</asp:Literal>
+                        </span>
+
                         <span class="bullet">&bull;</span>
-                        <span>Registered <asp:Literal ID="litRegDate" runat="server">01 Aug 2024</asp:Literal></span>
+
+                        <span>
+                            Registered
+                            <asp:Literal ID="litRegDate" runat="server">01 Aug 2024</asp:Literal>
+                        </span>
                     </div>
                 </div>
-            </div>
-
-            <div class="header-action-group">
-                <button type="button" class="btn-print" onclick="window.print();">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                    Print Profile
-                </button>
             </div>
         </div>
 
         <!-- KPI Metrics Strip -->
         <div class="kpi-metric-row">
+
             <div class="kpi-card">
                 <div class="kpi-icon-wrap kpi-green">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
                 </div>
                 <div>
-                    <div class="kpi-val"><asp:Literal ID="litEligibleCount" runat="server">3</asp:Literal> Schemes</div>
+                    <div class="kpi-val">
+                        <asp:Literal ID="litEligibleCount" runat="server">3</asp:Literal> Schemes
+                    </div>
                     <div class="kpi-label">Eligible Welfare Programs</div>
                 </div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-icon-wrap kpi-blue">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
                 </div>
                 <div>
-                    <div class="kpi-val"><asp:Literal ID="litApplicationsCount" runat="server">2</asp:Literal> Submitted</div>
+                    <div class="kpi-val">
+                        <asp:Literal ID="litApplicationsCount" runat="server">2</asp:Literal> Submitted
+                    </div>
                     <div class="kpi-label">Scheme Applications</div>
                 </div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-icon-wrap kpi-amber">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
                 </div>
                 <div>
-                    <div class="kpi-val"><asp:Literal ID="litAnnualIncome" runat="server">&#8377;95,000</asp:Literal></div>
+                    <div class="kpi-val">
+                        <asp:Literal ID="litAnnualIncome" runat="server">&#8377;95,000</asp:Literal>
+                    </div>
                     <div class="kpi-label">Reported Annual Income</div>
                 </div>
             </div>
 
             <div class="kpi-card">
                 <div class="kpi-icon-wrap kpi-purple">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
                 </div>
                 <div>
-                    <div class="kpi-val"><asp:Literal ID="litProfileCompletion" runat="server">75%</asp:Literal></div>
+                    <div class="kpi-val">
+                        <asp:Literal ID="litProfileCompletion" runat="server">75%</asp:Literal>
+                    </div>
                     <div class="kpi-label">Profile Completed</div>
                 </div>
             </div>
+
         </div>
 
         <!-- 2 Columns Grid Layout -->
         <div class="profile-layout-grid">
+
             <!-- Left: Citizen Full Information & Eligible Schemes -->
             <div>
+
                 <!-- Demographics Card -->
                 <div class="content-panel">
                     <div class="panel-header-title">
                         <span>Personal & Demographic Information</span>
+
                         <span class="badge-verified">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
                             Aadhaar Verified
                         </span>
                     </div>
 
                     <div class="detail-data-grid">
+
                         <div class="data-item">
                             <span class="data-item-label">Full Name</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailName" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailName" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Email Address</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailEmail" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailEmail" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Mobile Number</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailMobile" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailMobile" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Age & Gender</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailAgeGender" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailAgeGender" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Social Category / Caste</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailCaste" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailCaste" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Primary Occupation</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailOccupation" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailOccupation" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">State</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailState" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailState" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">District</span>
-                            <span class="data-item-value"><asp:Literal ID="litDetailDistrict" runat="server"></asp:Literal></span>
+                            <span class="data-item-value">
+                                <asp:Literal ID="litDetailDistrict" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Annual Family Income</span>
-                            <span class="data-item-value" style="color: #059669; font-weight: 700;"><asp:Literal ID="litDetailIncome" runat="server"></asp:Literal></span>
+                            <span class="data-item-value" style="color: #059669; font-weight: 700;">
+                                <asp:Literal ID="litDetailIncome" runat="server"></asp:Literal>
+                            </span>
                         </div>
+
                         <div class="data-item">
                             <span class="data-item-label">Ration Card Status</span>
                             <span class="data-item-value">BPL / Antyodaya Category</span>
                         </div>
+
                     </div>
                 </div>
 
@@ -559,7 +645,9 @@
                 <div class="content-panel">
                     <div class="panel-header-title">
                         <span>Matched Schemes for Citizen</span>
-                        <a href="AdminSchemes.aspx" style="font-size: 13px; font-weight: 600; color: #10b981; text-decoration: none;">Browse All Schemes &rarr;</a>
+                        <a href="AdminSchemes.aspx" style="font-size: 13px; font-weight: 600; color: #10b981; text-decoration: none;">
+                            Browse All Schemes &rarr;
+                        </a>
                     </div>
 
                     <div class="schemes-list-wrap">
@@ -570,19 +658,27 @@
                                         <h4><%# Eval("Name") %></h4>
                                         <p><%# Eval("Ministry") %> &bull; <%# Eval("Category") %></p>
                                     </div>
+
                                     <div style="display: flex; align-items: center; gap: 14px;">
-                                        <div class="scheme-benefit-badge"><%# Eval("Benefit") %></div>
-                                        <a href='AdminSchemes.aspx' class="btn-print" style="padding: 6px 12px; font-size: 12px; text-decoration: none;">View</a>
+                                        <div class="scheme-benefit-badge">
+                                            <%# Eval("Benefit") %>
+                                        </div>
+
+                                        <a href="AdminSchemes.aspx" class="btn-print" style="padding: 6px 12px; font-size: 12px; text-decoration: none;">
+                                            View
+                                        </a>
                                     </div>
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>
                     </div>
                 </div>
+
             </div>
 
             <!-- Right: Admin Status Management & Verification Audit -->
             <div>
+
                 <!-- Admin Action Card -->
                 <div class="content-panel">
                     <div class="panel-header-title">
@@ -590,12 +686,15 @@
                     </div>
 
                     <asp:Panel ID="pnlSuccess" runat="server" Visible="false" CssClass="success-banner">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
                         <span>Citizen status updated successfully.</span>
                     </asp:Panel>
 
                     <div class="form-action-group">
                         <label>Account Status</label>
+
                         <asp:DropDownList ID="ddlUserStatus" runat="server" CssClass="action-select">
                             <asp:ListItem Value="Active">Active (Verified)</asp:ListItem>
                             <asp:ListItem Value="Pending">Pending Verification</asp:ListItem>
@@ -605,10 +704,17 @@
 
                     <div class="form-action-group">
                         <label>Administrative Notes</label>
-                        <asp:TextBox ID="txtAdminNotes" runat="server" TextMode="MultiLine" CssClass="action-textarea" placeholder="Add administrative verification remarks or internal notes..."></asp:TextBox>
+
+                        <asp:TextBox ID="txtAdminNotes" runat="server" TextMode="MultiLine"
+                            CssClass="action-textarea"
+                            placeholder="Add administrative verification remarks or internal notes...">
+                        </asp:TextBox>
                     </div>
 
-                    <asp:Button ID="btnSaveStatus" runat="server" Text="Update Citizen Status" CssClass="btn-update-status" OnClick="btnSaveStatus_Click" />
+                    <asp:Button ID="btnSaveStatus" runat="server"
+                        Text="Update Citizen Status"
+                        CssClass="btn-update-status"
+                        OnClick="btnSaveStatus_Click" />
                 </div>
 
                 <!-- Verification & KYC Checklist -->
@@ -620,7 +726,9 @@
                     <div class="kyc-item">
                         <span class="kyc-label">Aadhaar Card</span>
                         <span class="kyc-status" style="color: #059669;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
                             Verified
                         </span>
                     </div>
@@ -628,7 +736,9 @@
                     <div class="kyc-item">
                         <span class="kyc-label">Mobile OTP</span>
                         <span class="kyc-status" style="color: #059669;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
                             Linked & Verified
                         </span>
                     </div>
@@ -636,7 +746,9 @@
                     <div class="kyc-item">
                         <span class="kyc-label">DBT Bank Account</span>
                         <span class="kyc-status" style="color: #059669;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
                             SBI (Seed: Yes)
                         </span>
                     </div>
@@ -644,12 +756,16 @@
                     <div class="kyc-item">
                         <span class="kyc-label">Ration Card / Income</span>
                         <span class="kyc-status" style="color: #059669;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
                             Certified by Tehsildar
                         </span>
                     </div>
+
                 </div>
             </div>
+
         </div>
     </div>
 </asp:Content>
